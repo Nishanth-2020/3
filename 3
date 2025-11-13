@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nishanth Smart Attendance Tracker</title>
+<style>
+  :root {
+    --primary: #4a148c;
+    --secondary: #ede7f6;
+    --accent: #ff9800;
+    --success: #2e7d32;
+    --danger: #c62828;
+    --shadow: 0 6px 18px rgba(0,0,0,0.15);
+    --radius: 14px;
+  }
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: var(--secondary);
+  }
+  header {
+    text-align: center;
+    padding: 25px;
+    background: var(--primary);
+    color: white;
+    box-shadow: var(--shadow);
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+  header p {
+    margin: 8px 0 0;
+    font-size: 15px;
+    opacity: 0.9;
+  }
+  .container {
+    max-width: 480px;
+    margin: 40px auto;
+    background: white;
+    padding: 28px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+    color: var(--primary);
+  }
+  input {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--radius);
+    border: 1.5px solid #ccc;
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  button {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    background: var(--accent);
+    color: white;
+    transition: background 0.3s;
+  }
+  button:hover {
+    background: #ef6c00;
+  }
+  .result {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: var(--radius);
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+  }
+  .eligible {
+    background: var(--success);
+    color: white;
+  }
+  .not-eligible {
+    background: var(--danger);
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📘 Nishanth Smart Attendance Tracker</h1>
+  <p>Attendance %, Exam Eligibility & Marks Deduction</p>
+</header>
+
+<div class="container">
+  <label for="working">Total Working Days</label>
+  <input type="number" id="working" placeholder="Enter total working days">
+
+  <label for="absent">Absent Days</label>
+  <input type="number" id="absent" placeholder="Enter absent days">
+
+  <button onclick="calculateAttendance()">Check Result</button>
+
+  <div id="output" class="result"></div>
+</div>
+
+<script>
+  function calculateAttendance() {
+    let working = document.getElementById("working").value;
+    let absent = document.getElementById("absent").value;
+    let output = document.getElementById("output");
+
+    if (working === "" || absent === "") {
+      output.innerHTML = "⚠️ Please enter both values.";
+      output.className = "result not-eligible";
+      return;
+    }
+
+    working = parseInt(working);
+    absent = parseInt(absent);
+
+    if (absent > working || working <= 0) {
+      output.innerHTML = "❌ Invalid input values!";
+      output.className = "result not-eligible";
+      return;
+    }
+
+    let present = working - absent;
+    let percent = ((present / working) * 100).toFixed(2);
+
+    // Marks logic: start with 100, minus 5 per absent
+    let marks = 100 - (absent * 5);
+    if (marks < 0) marks = 0; // no negative marks
+
+    if (percent >= 75) {
+      output.innerHTML = `✅ Attendance: ${percent}% <br>
+                          🎯 Final Marks: ${marks} <br>
+                          You are Eligible for Semester Exam 🎉`;
+      output.className = "result eligible";
+    } else {
+      output.innerHTML = `❌ Attendance: ${percent}% <br>
+                          🎯 Final Marks: ${marks} <br>
+                          You are NOT Eligible for Semester Exam 🚫`;
+      output.className = "result not-eligible";
+    }
+  }
+</script>
+
+</body>
+</html>
+
